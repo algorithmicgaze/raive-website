@@ -302,7 +302,8 @@ figcaption {
 }
 
 .carousel figure img {
-  height: calc(100% - 40px);
+  flex: 1 1 0;
+  min-height: 0;
   object-fit: contain;
 }
 
@@ -1007,4 +1008,9 @@ figcaption {
   .lightbox__nav--next {
     right: 0.5rem;
   }
+}
+
+.photo-credit {
+  display: block;
+  opacity: 0.6;
 }
