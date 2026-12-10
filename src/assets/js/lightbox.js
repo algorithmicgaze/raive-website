@@ -33,7 +33,8 @@
     const src = imgs[index].currentSrc || imgs[index].src;
     stageImg.src = src;
     stageImg.alt = imgs[index].alt || "";
-    caption.textContent = imgs[index].alt || "";
+    const credit = imgs[index].dataset.credit;
+    caption.textContent = [imgs[index].alt, credit && `Photo: ${credit}`].filter(Boolean).join(" — ");
     caption.hidden = !caption.textContent;
   }
 

@@ -1,6 +1,7 @@
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy("src/projects/**/images/**");
+  eleventyConfig.addPassthroughCopy("src/projects/**/video/**");
   eleventyConfig.addPassthroughCopy("print.html");
   eleventyConfig.addPassthroughCopy("_redirects");
 

@@ -894,6 +894,39 @@ figcaption {
   margin: 0 0 3rem;
 }
 
+.project-video--file {
+  text-align: center;
+}
+
+.project-video--file video {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 4px;
+}
+
+.project-hero figcaption,
+.project-video figcaption,
+.project-gallery figcaption {
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.project-gallery figure {
+  margin: 0 0 1rem;
+  break-inside: avoid;
+}
+
+.project-gallery figure img {
+  margin: 0;
+}
+
+.project-body blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.3);
+  font-style: italic;
+}
+
 .back-link {
   display: inline-block;
   margin-top: 2rem;

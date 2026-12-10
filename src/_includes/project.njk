@@ -13,7 +13,8 @@
 
     {% if hero %}
       <figure class="project-hero">
-        <img src="./images/{{ hero }}" alt="{{ title }} — lead image" />
+        <img src="./images/{{ hero }}" alt="{{ title }} — lead image"{% if heroCredit %} data-credit="{{ heroCredit }}"{% endif %} />
+        {% if heroCredit %}<figcaption class="photo-credit">Photo: {{ heroCredit }}</figcaption>{% endif %}
       </figure>
     {% endif %}
 
@@ -30,10 +31,24 @@
       </div>
     {% endif %}
 
+    {% if videoFile %}
+      <figure class="project-video project-video--file">
+        <video src="./video/{{ videoFile }}"{% if videoPoster %} poster="./video/{{ videoPoster }}"{% endif %} controls playsinline preload="metadata"></video>
+        {% if videoCredit %}<figcaption class="photo-credit">Video: {{ videoCredit }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+
     {% if gallery and gallery.length %}
       <section class="project-gallery">
         {% for img in gallery %}
-          <img src="./images/{{ img }}" alt="" loading="lazy" />
+          {% if img.src %}
+            <figure>
+              <img src="./images/{{ img.src }}" alt="" loading="lazy"{% if img.credit %} data-credit="{{ img.credit }}"{% endif %} />
+              {% if img.credit %}<figcaption class="photo-credit">Photo: {{ img.credit }}</figcaption>{% endif %}
+            </figure>
+          {% else %}
+            <img src="./images/{{ img }}" alt="" loading="lazy" />
+          {% endif %}
         {% endfor %}
       </section>
     {% endif %}
